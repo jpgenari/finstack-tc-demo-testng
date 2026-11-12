@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="FinStack" parallel="classes" thread-count="5">
+  <test name="FinStack UI">
+    <classes>
+      <class name="com.finstack.tests.AuthTest"/>
+      <class name="com.finstack.tests.DashboardTest"/>
+      <class name="com.finstack.tests.SendMoneyTest"/>
+      <class name="com.finstack.tests.AccountsTest"/>
+      <class name="com.finstack.tests.TransferTest"/>
+    </classes>
+  </test>
+</suite>

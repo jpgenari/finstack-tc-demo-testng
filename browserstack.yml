@@ -1,0 +1,31 @@
+# BrowserStack Automate config for the FinStack demo suite (browserstack-java-sdk).
+# Credentials come from env vars (or tc's signed-in session). Never commit keys here.
+userName: ${BROWSERSTACK_USERNAME}
+accessKey: ${BROWSERSTACK_ACCESS_KEY}
+
+framework: testng
+projectName: FinStack Demo
+buildName: finstack-e2e
+
+# Single platform so the feature-branch run shows exactly one failed session for RCA.
+platforms:
+  - os: Windows
+    osVersion: 11
+    browserName: chrome
+    browserVersion: latest
+
+parallelsPerPlatform: 5
+
+# Tests hit http://localhost:5000 through the Local tunnel
+browserstackLocal: true
+
+# Test Reporting & Analytics: powers RCA, failure analysis and test selection
+testObservability: true
+
+# Accessibility off for the main suite; step 9 uses browserstack.a11y.yml
+accessibility: false
+
+debug: true
+networkLogs: false
+consoleLogs: info
+selfHeal: true

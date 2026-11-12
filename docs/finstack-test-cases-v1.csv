@@ -1,0 +1,31 @@
+Title,Description,Folder,Preconditions,Priority,State,Type of Test Case,Automation Status,Tags,Steps,Expected Result
+TC-01 Customer signs in with email and password and lands on the dashboard,Verify a customer can sign in with email and password and reach their dashboard.,FinStack/Authentication,App is running at http://localhost:5000,Critical,Active,Functional,Not Automated,"auth,smoke,testng,src/test/java/com/finstack/tests/AuthTest.java",Open http://localhost:5000/login,'Welcome back' heading is visible
+,,,,,,,,,Enter email john.doe@finstack.com and password Demo@123,Fields accept input
+,,,,,,,,,Click 'Sign In',"'Good morning, John' heading is shown"
+,,,,,,,,,Check the dashboard header,'Let's manage your finances with confidence' and 'John Doe' are shown
+TC-02 Customer signs in with the 6-digit passcode,Verify the passcode sign-in method accepts the demo passcode.,FinStack/Authentication,App is running at http://localhost:5000,High,Active,Functional,Not Automated,"auth,testng,src/test/java/com/finstack/tests/AuthTest.java",Open the login page and select the 'Passcode' tab,Six passcode boxes are shown
+,,,,,,,,,Enter passcode 123456,"'Good morning, John' heading is shown"
+TC-03 A wrong passcode is rejected with an error,Verify sign-in is rejected for an incorrect passcode.,FinStack/Authentication,App is running at http://localhost:5000,High,Active,Functional,Not Automated,"auth,negative,testng,src/test/java/com/finstack/tests/AuthTest.java",Open the login page and select the 'Passcode' tab,Six passcode boxes are shown
+,,,,,,,,,Enter passcode 000000,'Invalid passcode. Try 123456 for demo.' error is shown
+,,,,,,,,,Check the page,The user stays on the 'Welcome back' login screen
+"TC-04 Dashboard shows total balance, spending summary and quick actions",Verify the dashboard renders the key balance cards and quick actions.,FinStack/Dashboard,Signed in as john.doe@finstack.com,Critical,Active,Functional,Not Automated,"dashboard,smoke,testng,src/test/java/com/finstack/tests/DashboardTest.java",Sign in with email,Dashboard is shown
+,,,,,,,,,Check the Total Balance card,Total Balance shows $58540.32
+,,,,,,,,,Check the other cards,'Monthly Spending' and 'Quick Actions' are visible
+,,,,,,,,,Check the actions,'Send Money' and 'Add Transaction' buttons are visible
+TC-05 Customer sends money to an email recipient,Verify a customer can send money to another person by email.,FinStack/Send Money,Signed in as john.doe@finstack.com,Critical,Active,Functional,Not Automated,"send-money,smoke,testng,src/test/java/com/finstack/tests/SendMoneyTest.java",Click 'Send Money' on the dashboard,'Send Money' dialog opens
+,,,,,,,,,"Enter amount 250, From Account 'Main Checking', email jane.doe@example.com, memo 'Dinner split'",All fields accept input
+,,,,,,,,,Click 'Send Money' in the dialog,"'Transfer Complete' toast shows '250 sent successfully to jane.doe@example.com!' and the dialog closes"
+TC-06 Sending without a source account shows a missing-information error,Verify Send Money validates that a source account is selected.,FinStack/Send Money,Signed in as john.doe@finstack.com,High,Active,Functional,Not Automated,"send-money,negative,testng,src/test/java/com/finstack/tests/SendMoneyTest.java",Click 'Send Money' on the dashboard,'Send Money' dialog opens
+,,,,,,,,,Enter amount 75 and email jane.doe@example.com; leave From Account empty,Fields accept input
+,,,,,,,,,Press Enter to submit,"'Missing Information' toast shows 'Please fill in all required fields', and the dialog stays open"
+TC-07 Accounts page lists every bank account with its balance,Verify the Accounts page shows the combined balance and each bank account.,FinStack/Accounts,Signed in as john.doe@finstack.com,High,Active,Functional,Not Automated,"accounts,testng,src/test/java/com/finstack/tests/AccountsTest.java",Click 'Accounts' in the sidebar,'Account Details' heading is shown
+,,,,,,,,,Check Total Balance,Total Balance shows 72681.25
+,,,,,,,,,Check the account cards,"'Main Checking' ($12450.75), 'High-Yield Savings' and 'Emergency Fund' are listed"
+TC-08 Filtering transactions by Transfers shows only transfers,Verify the transaction type filter on the Accounts page.,FinStack/Accounts,Signed in as john.doe@finstack.com,Medium,Active,Functional,Not Automated,"accounts,testng,src/test/java/com/finstack/tests/AccountsTest.java",Open Accounts and select the 'Transactions' tab,'Salary Deposit' is listed
+,,,,,,,,,Change the type filter from 'All Types' to 'Transfers',"'Online Transfer' is listed, and 'Salary Deposit' is not"
+TC-09 Customer moves money from checking to savings,Verify an internal transfer between the customer's own accounts.,FinStack/Transfers,Signed in as john.doe@finstack.com,Critical,Active,Functional,Not Automated,"transfer,smoke,testng,src/test/java/com/finstack/tests/TransferTest.java",Open Accounts and click 'Transfer',"'Transfer Money' dialog opens"
+,,,,,,,,,"Enter amount 500, From 'Main Checking', To 'High-Yield Savings'",Summary shows Main Checking → High-Yield Savings $500
+,,,,,,,,,Click 'Transfer Now','Transfer Complete' toast shows '$500 transferred successfully!'
+TC-10 A transfer larger than the account balance is rejected,Verify a transfer cannot exceed the source account balance.,FinStack/Transfers,Signed in as john.doe@finstack.com,High,Active,Functional,Not Automated,"transfer,negative,testng,src/test/java/com/finstack/tests/TransferTest.java",Open Accounts and click 'Transfer','Transfer Money' dialog opens
+,,,,,,,,,"Enter amount 20000, From 'Main Checking', To 'Emergency Fund'",Fields accept input
+,,,,,,,,,Click 'Transfer Now',"'Insufficient Funds' toast shows 'Insufficient funds in source account', and the dialog stays open"
